@@ -1,0 +1,11 @@
+{
+  "name": "JupyterLab",
+  "description": "Explore data in a Python notebook with pandas, NumPy, Matplotlib and scikit-learn on CPU.",
+  "icon": "jupyter",
+  "kind": "cpu",
+  "versions": [
+    {
+      "tag": "4.7.0-py312-r1"
+    }
+  ]
+}
