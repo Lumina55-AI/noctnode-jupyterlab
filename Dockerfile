@@ -1,4 +1,4 @@
-FROM ghcr.io/lumina55-ai/noctnode-python:3.12-ubuntu24.04-r2
+FROM ghcr.io/lumina55-ai/noctnode-python:3.12-ubuntu24.04-r3
 
 RUN python -m venv /opt/jupyter \
  && /opt/jupyter/bin/pip install --no-cache-dir \

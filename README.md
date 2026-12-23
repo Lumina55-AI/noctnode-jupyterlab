@@ -4,35 +4,36 @@
 
 <h1 align="center">NoctNode JupyterLab</h1>
 
-<p align="center">Explore CSV files, chart trends and test a model in a Python notebook on CPU.</p>
+<p align="center">Analyze tables, plot charts, and validate lightweight models in a browser notebook on CPU.</p>
 
 | Environment | Details |
 | --- | --- |
-| Version | `4.7.0-py312-r1` |
+| Version | `4.7.0-py312-r2` |
 | Platform | Ubuntu 24.04 · x86-64 · CPU |
-| Notebook | JupyterLab 4.7.0 · Python 3.12 |
-| Data | NumPy 2.5.5 · pandas 3.1.2 |
-| Tools | Matplotlib 3.11.2 · scikit-learn 1.10.0 |
+| Notebook | JupyterLab 4.7.0 · Python 3.12 (`/opt/jupyter`) |
+| Data & ML | NumPy 2.5.5 · pandas 3.1.2 · Matplotlib 3.11.2 · scikit-learn 1.10.0 |
+| Utilities | Git, `curl`, `wget`, Vim, nano, `tmux`, `jq`, `htop`, `unzip` |
 
-Choose a **CPU** plan. Under **Preinstalled environment**, select **JupyterLab** and check the version above. Open the web terminal or connect over SSH when the instance is running.
+This template runs on CPU and does not include GPU libraries or C/C++ compilers. Bring your own datasets.
 
-## Start a notebook server
+Choose a **CPU** plan. Under **Preinstalled environment**, select **JupyterLab** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
+
+## Start JupyterLab
 
 ```bash
 cd /home/work
-source /opt/jupyter/bin/activate
-jupyter lab --no-browser --ip=127.0.0.1 --port=8888
+/opt/jupyter/bin/jupyter lab --no-browser --ip=127.0.0.1 --port=8888
 ```
 
-## Open the app on your computer
+## Open the notebook from your computer
 
-Keep the service running. In a separate **local** terminal, copy the SSH command from the instance details and insert `-N -L 127.0.0.1:8888:127.0.0.1:8888` immediately after `ssh`. Keep the original login, host and SSH port. Leave that terminal open and visit `127.0.0.1:8888` in your browser.
+Keep the server running. Open a new terminal on **your own computer**, copy the instance's SSH command, insert `-N -L 127.0.0.1:8888:127.0.0.1:8888` right after `ssh`, and keep the login user, host, and port unchanged. Leave that terminal open and visit `127.0.0.1:8888` in your browser.
 
-Paste the sign-in token printed by JupyterLab into the login page. Keep it private. In the launcher, choose **Notebook → Python 3**.
+Paste the login token shown by JupyterLab (do not share it) and choose **Notebook → Python 3**.
 
 ## Plot three measurements
 
-Paste this into one cell and press **Shift + Enter**. The example uses no external data.
+Paste the code below into a cell and press **Shift + Enter**. It runs offline without downloading data.
 
 ```python
 import pandas as pd
@@ -46,12 +47,14 @@ plt.savefig("/home/work/timings.png")
 plt.show()
 ```
 
-Expect `14.0` and a bar chart. To use your own file, upload it in the file browser and load it with `pd.read_csv("your-file.csv")`.
+Expect `14.0`, a bar chart, and `timings.png` in the file browser. For your own data, upload a CSV in the left sidebar and read it with `pd.read_csv("your-file.csv")`.
 
 ## Troubleshooting
 
-**Lost the token?** Open a second instance terminal and run `/opt/jupyter/bin/jupyter server list`.
+**Need extra Python packages for a project?** Create a project virtual environment in `/home/work` (`python -m venv .venv && source .venv/bin/activate`) and install packages with `python -m pip install`. To add a custom kernel for JupyterLab, install `ipykernel` in `.venv` and run `python -m ipykernel install --user --name project`.
 
-**Browser cannot connect?** Check that the SSH tunnel is still open. If port 8888 is taken locally, change only the first 8888 in the tunnel to 8889 and visit `127.0.0.1:8889`.
+**Lost the login token?** Run `/opt/jupyter/bin/jupyter server list` in another terminal on the instance.
 
-> Keep your files in `/home/work` and back them up outside the instance before destroying it. Closing a terminal does not stop billing for a running instance.
+**Browser cannot connect?** Make sure the SSH tunnel is still running. If port `8888` is busy on your computer, change only the first `8888` in `-L` to `8889` and open `127.0.0.1:8889`.
+
+> Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.
