@@ -8,7 +8,7 @@
 
 | 环境 | 说明 |
 | --- | --- |
-| 镜像版本 | `4.7.0-py312-r2` |
+| 镜像版本 | `4.7.0-py312-r3` |
 | 运行平台 | Ubuntu 24.04 · x86-64 · CPU |
 | 笔记本 | JupyterLab 4.7.0 · Python 3.12（`/opt/jupyter`） |
 | 数据与建模 | NumPy 2.5.5 · pandas 3.1.2 · Matplotlib 3.11.2 · scikit-learn 1.10.0 |

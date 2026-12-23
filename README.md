@@ -8,7 +8,7 @@
 
 | Environment | Details |
 | --- | --- |
-| Version | `4.7.0-py312-r2` |
+| Version | `4.7.0-py312-r3` |
 | Platform | Ubuntu 24.04 · x86-64 · CPU |
 | Notebook | JupyterLab 4.7.0 · Python 3.12 (`/opt/jupyter`) |
 | Data & ML | NumPy 2.5.5 · pandas 3.1.2 · Matplotlib 3.11.2 · scikit-learn 1.10.0 |
